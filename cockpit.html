@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="LI Du — Creative Technologist, NASA-punk interactive portfolio.">
+<title>LI Du — Cockpit Portfolio</title>
+<link rel="stylesheet" href="style_cockpit.css"></head>
+<body>
+<div class="viewport" id="viewport">
+  <div class="cockpit-stage" id="cockpit-stage">
+    <!-- PSD order: background | scan effect | front | hologram / screen / buttons -->
+    <img class="full-layer background-layer" src="assets/background.png" alt="" draggable="false">
+    <div class="full-layer scan-layer" aria-hidden="true"></div>
+    <img class="full-layer front-layer" src="assets/front.png" alt="" draggable="false">
+
+    <!-- Left hologram: 'personinfo' visual, 'picture' and 'infomation' geometry -->
+    <div id="hologram" class="hologram-group" aria-label="Crew identification">
+      <img class="hologram-shell" src="assets/personinfo.png" alt="" draggable="false">
+      <div class="photo-window" id="photo-window">
+        <img src="assets/pilot-photo.png" onerror="this.onerror=null;this.src='assets/pilot-placeholder.svg'" alt="Portrait of LI Du" class="pilot-photo">
+        <canvas id="pi-particle-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="info-window">
+        <div class="info-name">LI DU</div>
+        <div class="info-role">CREATIVE TECHNOLOGIST</div>
+        <div class="info-rule"></div>
+        <p class="info-summary">AI-augmented engineer building graphics, interactive systems &amp; rapid prototypes.</p>
+        <div class="info-contact" aria-label="Contact information">
+          <a class="info-contact-link" href="mailto:928renli@gmail.com" aria-label="Email 928renli@gmail.com"><span class="info-contact-label">✉ EMAIL</span><span class="info-contact-value">928renli@gmail.com</span></a>
+          <a class="info-contact-link" href="https://www.linkedin.com/in/du-lee-910054351" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><span class="info-contact-label">in LINKEDIN ↗</span><span class="info-contact-value">du-lee-910054351</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center main screen: the PSD mainscreen region is an exact layout guide -->
+    <section class="crt-layer" id="crt-layer" aria-label="Main terminal">
+      <div class="crt-display">
+        <div class="crt-scanlines" aria-hidden="true"></div>
+      <!-- PROJECTS -->
+      <div class="crt-screen" id="screen-projects">
+        <div class="crt-header">&gt; PROJECT DATABASE <span class="crt-count">[ 12 ENTRIES ]</span></div>
+        <div class="crt-proj-filters">
+          <button class="crt-pf active" data-pf="graphics">GRAPHICS&amp;3D</button>
+          <button class="crt-pf" data-pf="ai">CV/AI</button>
+          <button class="crt-pf" data-pf="software">SOFTWARE</button>
+          <button class="crt-pf" data-pf="engineering">ENG</button>
+          <button class="crt-pf" data-pf="game">GAME</button>
+        </div>
+        <div class="crt-list" id="crt-proj-list">
+
+          <div class="crt-proj-item" data-pcat="graphics" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/mobile-rendering.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">◈</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">Mobile Rendering &amp; Global Illumination</div>
+              <div class="crt-proj-sub">Rendering · Global Illumination · Mobile GPU &nbsp;·&nbsp; 2025–2026</div>
+            </div><div class="crt-proj-arrow">&gt;</div>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="graphics" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/lidar-tutorials.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">⬡</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">LiDAR Virtual Simulation Tutorials</div>
+              <div class="crt-proj-sub">Unity · C# · Open3D &nbsp;·&nbsp; 2024</div>
+            </div><div class="crt-proj-arrow">&gt;</div>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="graphics" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/lidar.PNG" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">⬡</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">LiDAR Mapping</div>
+              <div class="crt-proj-sub">LiDAR · Point Cloud · SLAM &nbsp;·&nbsp; 2026</div>
+            </div>
+            <a class="crt-proj-arrow" href="https://github.com/LIDuSnorlax/LiDAR-Indoor-Mapping" target="_blank" rel="noopener" title="View on GitHub">↗</a>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="ai" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/face-tracking.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">◉</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">Real-Time Face Tracking &amp; 3DMM</div>
+              <div class="crt-proj-sub">PyTorch · CUDA · OpenGL &nbsp;·&nbsp; 2022–2023</div>
+            </div><div class="crt-proj-arrow">&gt;</div>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="ai" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/wildlife-identification.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">◇</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">Wildlife Identification — Infrared Cameras</div>
+              <div class="crt-proj-sub">Python · OpenCV · Deep Learning &nbsp;·&nbsp; 2024</div>
+            </div><div class="crt-proj-arrow">&gt;</div>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="ai" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/road-vehicle-detection.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">▸</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">Road Vehicle Detection · YOLO</div>
+              <div class="crt-proj-sub">YOLO · Python · Data Annotation · SPIE &nbsp;·&nbsp; 2021–2022</div>
+            </div><div class="crt-proj-arrow">&gt;</div>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="software" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/panda-app.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">◈</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">Panda Survey Mobile App</div>
+              <div class="crt-proj-sub">Kotlin · Android Studio · GPS &nbsp;·&nbsp; 2025–2026</div>
+            </div><div class="crt-proj-arrow">&gt;</div>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="software" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/wildlife-atlas.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">≡</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">Wildlife Electronic Atlas of Duo'er</div>
+              <div class="crt-proj-sub">C# · .NET · MySQL &nbsp;·&nbsp; 2023</div>
+            </div><div class="crt-proj-arrow">&gt;</div>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="engineering" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/bim-planning.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">◇</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">BIM-Based Construction Site Layout Planning</div>
+              <div class="crt-proj-sub">BIM · Construction Planning · Data Analysis &nbsp;·&nbsp; 2025</div>
+            </div>
+            <a class="crt-proj-arrow" href="https://doi.org/10.1016/j.autcon.2025.106467" target="_blank" rel="noopener" title="Read publication">↗</a>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="engineering" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/gesture-interpretation.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">◉</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">Spatial Gesture Interpretation for Machinery</div>
+              <div class="crt-proj-sub">3D Trajectories · HMI · Signal Processing &nbsp;·&nbsp; 2024</div>
+            </div>
+            <a class="crt-proj-arrow" href="https://doi.org/10.6106/ICCEPM.2024.0629" target="_blank" rel="noopener" title="Read publication">↗</a>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="engineering" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/smart-bicycle.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">▸</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">Smart Bicycle</div>
+              <div class="crt-proj-sub">Mobile App · Map API · Computer Vision &nbsp;·&nbsp; 2022</div>
+            </div><div class="crt-proj-arrow">&gt;</div>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="game" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/tape-loop-shadow.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">◈</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">Tape-Loop-Shadow</div>
+              <div class="crt-proj-sub">Game Jam · Interactive · Rapid Prototyping &nbsp;·&nbsp; GMTK 2025</div>
+            </div>
+            <a class="crt-proj-arrow" href="https://watali.itch.io/tape-loop-shadow" target="_blank" rel="noopener" title="Play on itch.io">↗</a>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="game" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/sweet-echo.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">◈</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">Sweet Echo</div>
+              <div class="crt-proj-sub">Horror · Game Prototype · In Development</div>
+            </div><div class="crt-proj-arrow">&gt;</div>
+          </div>
+
+          <div class="crt-proj-item" data-pcat="game" tabindex="0">
+            <div class="crt-proj-thumb"><img src="assets/mysotis.jpg" alt="" onerror="this.style.display='none'"/><div class="crt-proj-thumb-fallback">◈</div></div>
+            <div class="crt-proj-info">
+              <div class="crt-proj-title">MySotis</div>
+              <div class="crt-proj-sub">Game Prototype · In Development</div>
+            </div><div class="crt-proj-arrow">&gt;</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="crt-screen" id="screen-skills">
+        <div class="crt-header">&gt; SYSTEM SPECIFICATIONS</div>
+        <div class="crt-skills-grid">
+          <div class="crt-skill-block">
+            <div class="crt-skill-title">◈ PROGRAMMING</div>
+            <div class="crt-skill-items">Python · C++ · C# · Kotlin · Java</div>
+          </div>
+          <div class="crt-skill-block">
+            <div class="crt-skill-title">◈ GRAPHICS &amp; VISION</div>
+            <div class="crt-skill-items">OpenGL · Open3D · OpenCV · YOLO</div>
+          </div>
+          <div class="crt-skill-block">
+            <div class="crt-skill-title">◈ DEEP LEARNING</div>
+            <div class="crt-skill-items">PyTorch · GANs · Diffusion Models · LoRA</div>
+          </div>
+          <div class="crt-skill-block">
+            <div class="crt-skill-title">◈ DEVELOPMENT</div>
+            <div class="crt-skill-items">Android Studio · .NET · WPF · JavaScript</div>
+          </div>
+          <div class="crt-skill-block">
+            <div class="crt-skill-title">◈ 3D &amp; SENSORS</div>
+            <div class="crt-skill-items">LiDAR · Point Clouds · SLAM · CAD · Revit</div>
+          </div>
+          <div class="crt-skill-block">
+            <div class="crt-skill-title">◈ GAME ENGINES</div>
+            <div class="crt-skill-items">Unity · Unreal Engine · Godot · Blender</div>
+          </div>
+          <div class="crt-skill-block">
+            <div class="crt-skill-title">◈ AI AGENTS</div>
+            <div class="crt-skill-items">Agent tools · Deployment · Workflow automation</div>
+          </div>
+          <div class="crt-skill-block">
+            <div class="crt-skill-title">◈ CREATIVE TOOLS</div>
+            <div class="crt-skill-items">Photoshop · Premiere · Digital Art</div>
+          </div>
+          <div class="crt-skill-block">
+            <div class="crt-skill-title">◈ LANGUAGES</div>
+            <div class="crt-skill-items">English (Fluent) · Chinese (Native) · Cantonese (Fluent) · Japanese (Conversation)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="crt-screen" id="screen-experience">
+        <div class="crt-header">&gt; SERVICE RECORD</div>
+        <div class="crt-timeline">
+          <div class="crt-tl-item">
+            <div class="crt-tl-date">2021—2026</div>
+            <div>
+              <div class="crt-tl-title">Research Assistant / Associate</div>
+              <div class="crt-tl-org">THE HONG KONG POLYTECHNIC UNIVERSITY</div>
+              <div class="crt-tl-desc">CV, deep learning, construction BIM, mmWave radar, LiDAR simulation, Unity visualization. Team leader on smartphone rendering pipeline industry collaboration with Huawei HarmonyOS.</div>
+            </div>
+          </div>
+          <div class="crt-tl-item">
+            <div class="crt-tl-date">2022—2023</div>
+            <div>
+              <div class="crt-tl-title">Research Assistant</div>
+              <div class="crt-tl-org">TOKYO INSTITUTE OF TECHNOLOGY</div>
+              <div class="crt-tl-desc">Real-time face tracking, 3D morphable models, CUDA/PyTorch optimization. 20% latency reduction.</div>
+            </div>
+          </div>
+          <div class="crt-tl-item">
+            <div class="crt-tl-date">2022</div>
+            <div>
+              <div class="crt-tl-title">Software Engineer Intern</div>
+              <div class="crt-tl-org">FUTURENOW DATA TECHNOLOGY LTD.</div>
+              <div class="crt-tl-desc">Android app features and multilingual translation modeling.</div>
+            </div>
+          </div>
+          <div class="crt-tl-item">
+            <div class="crt-tl-date">2020—2021</div>
+            <div>
+              <div class="crt-tl-title">Programmer</div>
+              <div class="crt-tl-org">SUI ARTS</div>
+              <div class="crt-tl-desc">Unity and C# development, localization and software debugging.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <div class="crt-screen" id="screen-about">
+        <div class="crt-header">&gt; OFFICER DOSSIER</div>
+        <div class="crt-about-badge">
+          ACTIVE · AVAILABLE FOR DEPLOYMENT<span class="blink"> █</span>
+        </div>
+        <div class="crt-about-body">
+          <p>Engineer and researcher from Hong Kong operating across real-time rendering, computer vision, deep learning, and interactive software.</p>
+          <p>Not a single-domain specialist — a <strong>fast-moving generalist</strong> who uses modern AI tooling to ramp up and deliver across unfamiliar territory.</p>
+          <p>Industry collaboration on HarmonyOS GPU rendering, academic research in 3DMM and object detection, Android field applications, Unity simulations, and game jam releases.</p>
+        </div>
+        <div class="crt-about-credentials">
+          <div class="crt-cred-row"><span class="crt-cred-year">2022—2025</span><span>M.Eng. · Institute of Science Tokyo</span></div>
+          <div class="crt-cred-row"><span class="crt-cred-year">2018—2022</span><span>B.Eng. · Hong Kong Polytechnic University</span></div>
+        </div>
+        <div class="crt-about-pubs">
+          <div class="crt-pub-title">◈ INTEL REPORTS — 3 PUBLICATIONS</div>
+          <div class="crt-pub-item"><span class="crt-pub-year">2025</span><a href="https://doi.org/10.1016/j.autcon.2025.106467" target="_blank" rel="noopener">Data-driven BIM construction site layout planning ↗</a></div>
+          <div class="crt-pub-item"><span class="crt-pub-year">2024</span><a href="https://doi.org/10.6106/ICCEPM.2024.0629" target="_blank" rel="noopener">3D spatial gesture interpretation for machinery ↗</a></div>
+          <div class="crt-pub-item"><span class="crt-pub-year">2022</span><a href="https://doi.org/10.1117/12.2626131" target="_blank" rel="noopener">Robust lane detection via deep learning ↗</a></div>
+        </div>
+      </div>
+      </div>
+      <button class="expand-btn" id="btn-expand" type="button" title="Expand screen" aria-label="Expand screen">⤢</button>
+    </section>
+
+    <!-- PSD buttons: 0 is off, 1 is selected; each is a separately cropped PNG. -->
+    <div class="button-bank">
+      <button class="module-button" id="btn-projects" data-target="projects" type="button" aria-label="Projects" aria-pressed="false">
+        <img class="button-art state-off" src="assets/projects0.png" alt=""><img class="button-art state-on" src="assets/projects1.png" alt="">
+      </button>
+      <button class="module-button" id="btn-skills" data-target="skills" type="button" aria-label="Skills" aria-pressed="false">
+        <img class="button-art state-off" src="assets/skills0.png" alt=""><img class="button-art state-on" src="assets/skills1.png" alt="">
+      </button>
+      <button class="module-button" id="btn-experience" data-target="experience" type="button" aria-label="Experience" aria-pressed="false">
+        <img class="button-art state-off" src="assets/experience0.png" alt=""><img class="button-art state-on" src="assets/experience1.png" alt="">
+      </button>
+      <button class="module-button" id="btn-about" data-target="about" type="button" aria-label="About" aria-pressed="false">
+        <img class="button-art state-off" src="assets/about0.png" alt=""><img class="button-art state-on" src="assets/about1.png" alt="">
+      </button>
+    </div>
+    <button class="exit-button" id="btn-exit-cockpit" type="button" aria-label="Exit cockpit and view classic portfolio"><img src="assets/exitbutton.png" alt="EXIT COCKPIT — SWITCH MODE"></button>
+    <!-- Light geometry comes from PSD 'light' and 'light3' -->
+    <div class="indicator indicator-single" aria-hidden="true"></div>
+    <div class="indicator indicator-triple" aria-hidden="true"><i></i><i></i><i></i></div>
+    <!-- 'signal' is a geometry guide only, with a canvas scoped to its bbox -->
+    <div class="osc-screen" id="osc-screen" aria-hidden="true"><canvas id="osc-canvas"></canvas></div>
+  </div>
+</div>
+<a class="classic-shortcut" href="resume.html">CLASSIC VIEW ↗</a>
+<script src="script_cockpit.js"></script>
+</body></html>

@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+:root{--mint:#8ce1b5;--mint-bright:#c2ffdb;--amber:#e7ba78;--font-mono:'Share Tech Mono',Consolas,monospace;--font-pixel:'VT323',Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;min-width:0;min-height:100%;background:#080e12}body{overflow:hidden;color:var(--mint);font-family:var(--font-mono)}button{font:inherit;cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #fff4a5;outline-offset:3px}
+/* The fixed 1920×1080 PSD coordinate system is scaled ONLY on the outer stage.
+   Typography is specified in actual design px, never tiny viewport-based font sizes. */
+.viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cockpit-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;transform-origin:center center;transform:translate(-50%,-50%) scale(var(--stage-scale,1));isolation:isolate;user-select:none}
+.full-layer{position:absolute;inset:0;display:block;width:1920px;height:1080px;pointer-events:none}
+.background-layer{z-index:1}.scan-layer{z-index:2;opacity:.35;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(2,12,14,.18) 3px 4px);animation:scan-flicker 10s linear infinite}.front-layer{z-index:3}
+@keyframes scan-flicker{0%,96%,100%{opacity:.32}97%{opacity:.22}98%{opacity:.39}}
+/* A tight crop of the PSD personinfo layer. Its content rectangles are direct PSD bounds. */
+.hologram-group{position:absolute;z-index:6;left:18px;top:143px;width:444px;height:761px;animation:holo-drift 7s ease-in-out infinite;transition:filter .2s;filter:drop-shadow(0 0 9px #50cbae65)}
+.hologram-group:hover,.hologram-group:focus-within{filter:brightness(1.25) drop-shadow(0 0 23px #65ffca98)}
+.hologram-shell{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:holo-flicker 8s steps(1) infinite}
+@keyframes holo-flicker{0%,95%,100%{opacity:1}96%{opacity:.86}97%{opacity:1}98%{opacity:.78}99%{opacity:1}}
+@keyframes holo-drift{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.photo-window{position:absolute;left:103px;top:89px;width:249px;height:248px;overflow:hidden;isolation:isolate;background:#05241e;box-shadow:0 0 14px #59d8b344}
+.pilot-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(1) hue-rotate(91deg) saturate(1.5) contrast(1.14);opacity:.92}
+.photo-window:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#00251d3b 3px 5px);mix-blend-mode:multiply;pointer-events:none}
+#pi-particle-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.info-window{position:absolute;left:34px;top:349px;width:380px;height:234px;padding:5px 9px 0;overflow:hidden;color:#b0e9d7;text-shadow:0 0 5px #24bd9588;line-height:1.16}
+.info-name{font-family:var(--font-pixel);font-size:45px;line-height:.85;color:#c6fff0;letter-spacing:1px}.info-role{margin-top:5px;color:var(--amber);font-family:var(--font-pixel);font-size:26px;letter-spacing:.4px}
+.info-rule{height:1px;background:linear-gradient(90deg,#8adbc3,transparent);margin:8px 0 9px}
+.info-education{font-size:18px;line-height:1.25;letter-spacing:-.7px;white-space:nowrap}.info-education span{color:var(--amber)}.info-summary{font-size:20px;line-height:1.24;margin:8px 0 0;letter-spacing:-.4px}
+/* Center terminal exact guide bounds, no additional positioning guesswork */
+.crt-layer{position:absolute;z-index:8;left:546px;top:290px;width:863px;height:502px;transition:all .28s ease;box-shadow:inset 0 0 23px #001800}
+.crt-display{position:absolute;inset:0;background:#071d0b url('assets/mainscreen.png') center/100% 100% no-repeat;overflow:hidden}
+.crt-scanlines{position:absolute;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(0deg,transparent 0 3px,#00180016 3px 5px)}
+.crt-screen{position:absolute;inset:0;display:none;overflow-y:auto;overflow-x:hidden;padding:23px 29px 24px;color:#98dda7;font-size:21px;line-height:1.35;user-select:text;scrollbar-width:thin;scrollbar-color:#317a39 #0a1d09}
+.crt-screen.active{display:block;animation:screen-on .18s ease-out}@keyframes screen-on{from{opacity:.25;filter:brightness(1.8)}to{opacity:1;filter:none}}
+.crt-screen::-webkit-scrollbar{width:7px}.crt-screen::-webkit-scrollbar-thumb{background:#285b32}
+.crt-header{font-family:var(--font-pixel);font-size:37px;line-height:1;color:#c7fbc8;border-bottom:2px solid #3e7a43;letter-spacing:1px;margin:0 26px 14px 0;padding-bottom:6px}
+.crt-count{color:var(--amber);font-size:.6em;white-space:nowrap}
+.expand-btn{position:absolute;z-index:6;top:14px;right:13px;border:1px solid #78cd8599;border-radius:2px;background:#041a0be5;color:#a4e3b0;min-width:37px;height:34px;font-size:24px;line-height:1}.expand-btn:hover{background:#26693f;color:white}
+.crt-proj-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.crt-pf{border:1px solid #3f7b4e;background:#041d0aa8;color:#8aca95;font-size:17px;padding:6px 10px;line-height:1.15;white-space:nowrap}.crt-pf:hover,.crt-pf.active{color:#e5ffe4;border-color:#9fe5a8;background:#16592b}
+.crt-list{display:flex;flex-direction:column;gap:9px}.crt-proj-item{display:flex;align-items:center;gap:13px;min-height:74px;padding:9px 12px;background:#04240b9c;border:1px solid #30783b;cursor:default}.crt-proj-item:hover{border-color:#a7e9ae;background:#134b21ba}.crt-proj-item[hidden]{display:none!important}
+.crt-proj-thumb{position:relative;flex:0 0 95px;width:95px;height:62px;border:1px solid #396d48;background:#062312;overflow:hidden;display:flex;align-items:center;justify-content:center}.crt-proj-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.crt-proj-thumb-fallback{font-size:34px;color:#547a54}.crt-proj-info{flex:1;min-width:0}.crt-proj-title{font-size:22px;color:#c8ffd0;line-height:1.2;overflow-wrap:anywhere}.crt-proj-sub{font-size:16px;color:#87b58c;margin-top:4px;line-height:1.25}.crt-proj-arrow{flex:0 0 auto;font-size:23px;text-decoration:none;color:var(--amber)}
+.crt-skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.crt-skill-block{padding:10px 14px;border:1px solid #397848;background:#031a0b9e;min-width:0}.crt-skill-title{font-family:var(--font-pixel);font-size:26px;color:var(--amber);margin-bottom:5px}.crt-skill-items{font-size:20px;line-height:1.35;overflow-wrap:anywhere}
+.crt-timeline{display:flex;flex-direction:column;gap:13px}.crt-tl-item{display:grid;grid-template-columns:145px 1fr;gap:16px;padding-bottom:10px;border-bottom:1px solid #366942}.crt-tl-date{font-size:18px;color:var(--amber)}.crt-tl-title{font-size:24px;color:#b7f4c0}.crt-tl-org{font-size:17px;color:#8dc99b;margin:3px 0}.crt-tl-desc{font-size:19px;line-height:1.35}
+.crt-about-badge{font-family:var(--font-pixel);color:var(--amber);font-size:31px;margin:0 0 12px}.blink{animation:blink .9s step-end infinite}@keyframes blink{50%{opacity:0}}.crt-about-body p{font-size:20px;line-height:1.43;margin:0 0 13px;color:#a0d9a6}.crt-about-body strong{color:#d4f9d2}.crt-about-credentials{border-top:1px solid #377e40;padding-top:11px;margin-top:9px}.crt-cred-row{display:flex;gap:14px;font-size:20px;padding:3px 0}.crt-cred-year{color:var(--amber)}.crt-about-pubs{border-top:1px solid #387840;margin-top:10px;padding-top:10px}.crt-pub-title{font-size:17px;color:var(--amber);margin-bottom:8px}.crt-pub-item{display:flex;gap:12px;font-size:18px;line-height:1.4;padding:3px 0}.crt-pub-year{color:var(--amber)}.crt-pub-item a{text-decoration:none;color:#a9e3ad}.crt-pub-item a:hover{text-decoration:underline}
+/* Expanded overlays are still in PSD coordinate space, so they stay aligned at any viewport size. */
+.crt-layer.expanded{left:210px;top:90px;width:1490px;height:880px;z-index:50;box-shadow:0 0 0 2200px #000b,0 0 50px #67ed9d77;border:4px solid #71c6a6;border-radius:6px}.crt-layer.expanded .crt-display{background-size:cover}.crt-layer.expanded .crt-screen{padding:35px 55px;font-size:25px}.crt-layer.expanded .crt-header{font-size:48px}.crt-layer.expanded .crt-proj-item{min-height:98px}.crt-layer.expanded .crt-proj-title{font-size:26px}.crt-layer.expanded .crt-proj-sub{font-size:21px}.crt-layer.expanded .crt-skills-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.crt-layer.expanded .crt-skill-items{font-size:23px}.crt-layer.expanded .crt-about-body p{font-size:25px}
+/* Right-side raster buttons. Their placement is computed from the PSD bboxes, including on/off offset. */
+.module-button{position:absolute;z-index:11;display:block;border:0;background:transparent;padding:0;appearance:none;cursor:pointer;transition:filter .17s}
+.module-button .button-art{position:absolute;max-width:none;pointer-events:none;image-rendering:auto}.module-button .state-on{opacity:0}.module-button[aria-pressed="true"] .state-off{opacity:0}.module-button[aria-pressed="true"] .state-on{opacity:1}.module-button:hover{filter:brightness(1.18) drop-shadow(0 0 8px #f9bf52aa)}.module-button:active{transform:translateY(2px);filter:brightness(.85)}
+#btn-projects{left:1495px;top:355px;width:353px;height:124px}#btn-projects .state-off{left:14px;top:0;width:339px;height:110px}#btn-projects .state-on{left:0;top:0;width:346px;height:124px}
+#btn-skills{left:1495px;top:446px;width:373px;height:126px}#btn-skills .state-off{left:14px;top:0;width:359px;height:126px}#btn-skills .state-on{left:0;top:11px;width:347px;height:102px}
+#btn-experience{left:1510px;top:551px;width:336px;height:134px}#btn-experience .state-off{left:0;top:0;width:336px;height:134px}#btn-experience .state-on{left:5px;top:17px;width:331px;height:115px}
+#btn-about{left:1488px;top:655px;width:374px;height:127px}#btn-about .state-off{left:22px;top:0;width:352px;height:127px}#btn-about .state-on{left:0;top:8px;width:358px;height:119px}
+.exit-button{position:absolute;left:687px;top:883px;width:555px;height:154px;z-index:12;background:transparent;border:0;padding:0;cursor:pointer}.exit-button img{display:block;width:100%;height:100%;animation:exit-pulse 3s ease-in-out infinite}.exit-button:hover img{animation:none;filter:brightness(1.25) drop-shadow(0 0 15px #ff874b9e)}.exit-button:active img{transform:translateY(3px);filter:brightness(.8)}@keyframes exit-pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.13) drop-shadow(0 0 10px #df694a65)}}
+/* signal layer: a PSD geometry guide, not a drawn background. */
+.osc-screen{position:absolute;left:1585px;top:911px;width:145px;height:65px;z-index:12;overflow:hidden;border-radius:3px;background:#00140b9c;pointer-events:none}.osc-screen canvas{display:block;width:100%;height:100%}
+.indicator{position:absolute;z-index:12;pointer-events:none}.indicator-single{left:533px;top:937px;width:45px;height:36px;background:url('assets/light.png') center/contain no-repeat;animation:indicator-pulse 2.2s ease-in-out infinite}.indicator-triple{left:866px;top:813px;width:238px;height:37px;background:url('assets/light3.png') center/contain no-repeat;animation:indicator-pulse 2.2s ease-in-out infinite}.indicator-triple i{display:none}@keyframes indicator-pulse{0%,100%{opacity:.36}50%{opacity:1;filter:drop-shadow(0 0 9px #ffc45a)}}
+.classic-shortcut{position:fixed;right:12px;top:12px;z-index:100;font:14px var(--font-mono);padding:8px 11px;border:1px solid #6b957f;color:#d0fae0;background:#0b1b1bc9;text-decoration:none;opacity:.8}.classic-shortcut:hover{opacity:1}
+@media(max-width:650px){.classic-shortcut{font-size:12px;opacity:1;background:#0a2926}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* V2.1 — Hologram contact card. All dimensions in PSD design pixels. */
+.info-window{display:flex;flex-direction:column;gap:0}
+.info-summary{font-size:19px;line-height:1.2;margin:7px 0 9px;letter-spacing:-.35px}
+.info-contact{display:grid;gap:6px;margin-top:auto;padding-top:7px;border-top:1px solid #85c7b58c}
+.info-contact-link{display:flex;align-items:baseline;justify-content:space-between;gap:7px;text-decoration:none;padding:3px 5px;border:1px solid #69bda548;background:#004c3b45;min-width:0;transition:background .15s,border-color .15s,box-shadow .15s}
+.info-contact-link:hover,.info-contact-link:focus-visible{background:#05634899;border-color:#b6ffe7;box-shadow:0 0 10px #55efb766}
+.info-contact-label{font-family:var(--font-pixel);font-size:21px;white-space:nowrap;color:var(--amber);flex:0 0 106px}
+.info-contact-value{font-family:var(--font-mono);font-size:16px;letter-spacing:-.65px;color:#ddfff5;white-space:nowrap;min-width:0}
+
+/* V2.2 — Keep BOTH contact links fully visible inside the PSD information window. */
+.info-window{padding:3px 8px 5px;overflow:hidden}
+.info-name{font-size:40px;line-height:.86}
+.info-role{font-size:23px;margin-top:3px}
+.info-rule{margin:5px 0 6px}
+.info-summary{font-size:17px;line-height:1.14;margin:5px 0 7px;letter-spacing:-.3px}
+.info-contact{gap:4px;padding-top:5px;margin-top:auto}
+.info-contact-link{min-height:29px;padding:3px 5px;gap:5px;align-items:center}
+.info-contact-label{flex:0 0 91px;font-size:18px}
+.info-contact-value{font-size:15px;letter-spacing:-.7px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:visible}
+
+
+/* ========================================
+   CRT MONITOR EFFECTS — Subtle Edition
+   ======================================== */
+
+/* 1. 细密扫描线：缓慢向下漂移 */
+.crt - scanlines {
+    opacity: 0.5;
+    background: repeating - linear - gradient( 0deg, transparent 0px, transparent 3px, rgba(0, 0, 0, 0.5) 3px, rgba(0, 0, 0, 0.18) 4px );
+    animation: crt - scan - drift 12s linear infinite;
+}
+
+@keyframes crt
+
+- scan - drift {
+    from
+
+{
+    background - position: 0 0;
+}
+
+to {
+    background - position: 0 48px;
+}
+
+}
+
+/* 2. 轻微静态电子噪点 */
+.crt - display::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z - index: 11;
+    pointer - events: none;
+    opacity: 0.135;
+    background - image: url( "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E" );
+}
+
+/* 3. 鼠标悬停时屏幕微微变亮 */
+.crt - display {
+    transition: filter 0.5s ease;
+}
+
+    .crt - display:hover {
+        filter: brightness(2);
+    }
+
+/* 4. 尊重减少动画设置 */
+@media(prefers - reduced - motion: reduce) {
+    .crt - scanlines {
+        animation: none;
+    }
+
+    .crt - display {
+        animation: none;
+    }
+}
