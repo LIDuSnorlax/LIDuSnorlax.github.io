@@ -1,0 +1,28 @@
+/* Portfolio V2.5 — larger project category controls.
+   Kept separate to preserve the user's existing cockpit/CRT customizations. */
+
+/* Cockpit: roughly double control height and 1.5x horizontal padding.
+   Text stays modestly sized to fit in the PSD-defined CRT area. */
+.crt-proj-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em;
+}
+.crt-proj-filters .crt-pf {
+  padding: .55em .825em;  /* previous .2em .55em */
+  font-size: .72em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Classic: approximately 2x tall, 1.5x horizontal padding. */
+.filters .filter {
+  padding: 20px 24px;   /* previous 10px 16px */
+  min-height: 58px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+  .filters .filter { padding: 15px 18px; min-height: 48px; }
+}

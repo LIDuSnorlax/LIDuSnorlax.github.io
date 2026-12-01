@@ -16,7 +16,7 @@ function activateScreen(target){
   moduleButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.target===target)));
 }
 moduleButtons.forEach(btn=>btn.addEventListener('click',()=>activateScreen(btn.dataset.target)));
-activateScreen('about');
+activateScreen('home');
 
 /* The existing five-category project filter is kept. */
 const projectFilters=[...document.querySelectorAll('.crt-pf')];
@@ -69,5 +69,3 @@ exitBtn.addEventListener('click',()=>{
  if(!reduced){t+=.045;requestAnimationFrame(draw)}
  }draw();
 })();
-
-

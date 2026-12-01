@@ -1,0 +1,10 @@
+/* Cockpit welcome terminal */
+.crt-welcome{height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:4% 5%;font-family:var(--font-mono);color:#9ce4a5}
+.crt-welcome .welcome-eyebrow{font-size:clamp(12px,1.2vw,19px);color:#e3b36c;letter-spacing:.07em}
+.crt-welcome h1{font-family:var(--font-pixel);font-size:clamp(28px,3.1vw,48px);font-weight:400;line-height:1.03;letter-spacing:.06em;color:#c6f7c3}
+.crt-welcome p{font-size:clamp(12px,1.08vw,18px);line-height:1.5;max-width:760px}
+.crt-welcome strong{color:#f0cf8f}
+.crt-welcome .welcome-exit{font-size:clamp(12px,1.04vw,17px);line-height:1.4;border-top:1px solid #396b41;padding-top:13px;color:#b8eac2}
+.crt-welcome .welcome-exit span{font-size:1.5em;color:#eea974}
+.crt-pf{font-size:clamp(10px,.72vw,14px);letter-spacing:0;padding:.2em .42em}
+@media(max-width:750px){.crt-welcome{gap:8px}.crt-welcome p{line-height:1.35}.crt-welcome .welcome-exit{padding-top:6px}}
