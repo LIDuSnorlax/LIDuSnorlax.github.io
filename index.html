@@ -5,7 +5,7 @@
 <meta content="LI Du — Creative Technologist, NASA-punk interactive portfolio." name="description"/>
 <title>LI Du — Cockpit Portfolio</title>
 <link href="style_cockpit.css" rel="stylesheet"/>
-<link href="project-filter-sizing.css" rel="stylesheet"/><link href="cockpit-home.css" rel="stylesheet"/><link href="project-details.css" rel="stylesheet"/><link href="project-card-links.css" rel="stylesheet"/></head>
+<link href="project-filter-sizing.css" rel="stylesheet"/><link href="cockpit-home.css" rel="stylesheet"/><link href="project-details.css" rel="stylesheet"/><link href="project-card-links.css" rel="stylesheet"/><link href="project-makeup.css" rel="stylesheet"/></head>
 <body>
 <div class="viewport" id="viewport">
 <div class="cockpit-stage" id="cockpit-stage">
@@ -37,7 +37,7 @@
 <div aria-hidden="true" class="crt-scanlines"></div>
 <!-- PROJECTS -->
 <div class="crt-screen" id="screen-home"><div class="crt-welcome"><div class="welcome-eyebrow">&gt; FLIGHT SYSTEM / ONLINE <span class="blink">▮</span></div><h1>WELCOME ABOARD.</h1><p>I'm <strong>LI DU</strong> — a creative technologist working across computer graphics, computer vision, AI and interactive software.</p><p>Use the control buttons on the right to explore my projects, skills and experience.</p><div class="welcome-exit">To switch to the classic website, click the <strong>EXIT COCKPIT</strong> button below <span aria-hidden="true">↓</span></div></div></div><div class="crt-screen" id="screen-projects">
-<div class="crt-header">&gt; PROJECT DATABASE <span class="crt-count">[ 14 ENTRIES ]</span></div>
+<div class="crt-header">&gt; PROJECT DATABASE <span class="crt-count">[ 15 ENTRIES ]</span></div>
 <div class="crt-proj-filters">
 <button class="crt-pf active" data-pf="graphics">Graphics &amp; 3D</button>
 <button class="crt-pf" data-pf="ai">Computer Vision</button>
@@ -45,7 +45,11 @@
 <button class="crt-pf" data-pf="engineering">Engineering</button>
 <button class="crt-pf" data-pf="game">Game</button>
 </div>
-<div class="crt-list" id="crt-proj-list">
+<div class="crt-list" id="crt-proj-list"><div aria-label="View details: Facial Material Studio" class="crt-proj-item" data-pcat="ai" data-project-detail="facial-material-studio" role="button" tabindex="0" title="Open project details">
+<div class="crt-proj-thumb"><img alt="" onerror="this.style.display='none'" src="assets/facial-material-studio.jpg"/><div class="crt-proj-thumb-fallback">◉</div></div>
+<div class="crt-proj-info"><div class="crt-proj-title">Facial Material Studio · Real-Time AR Makeup</div><div class="crt-proj-sub">Computer Vision · UV Makeup · CPU Rendering · 2026</div></div>
+<a aria-label="Launch live demo" class="crt-proj-arrow crt-proj-external" href="https://lidusnorlax.github.io/Realtime-AR-makeup/" rel="noopener noreferrer" target="_blank" title="Launch live demo">↗</a>
+</div>
 <div aria-label="View details: Neural Rendering Framework for Mobile Games" class="crt-proj-item" data-pcat="graphics" data-project-detail="rendering" role="button" tabindex="0" title="Open project details">
 <div class="crt-proj-thumb"><img alt="" onerror="this.style.display='none'" src="assets/mobile-rendering.jpg"/><div class="crt-proj-thumb-fallback">◈</div></div>
 <div class="crt-proj-info">
@@ -58,7 +62,6 @@
 <div class="crt-proj-title">LiDAR Mapping</div>
 <div class="crt-proj-sub">LiDAR · Point Cloud · SLAM  ·  2026</div>
 </div>
-
 <a aria-label="View on GitHub" class="crt-proj-arrow crt-proj-external" href="https://github.com/LIDuSnorlax/LiDAR-Indoor-Mapping" rel="noopener noreferrer" target="_blank" title="View on GitHub">↗</a></div><div class="crt-proj-item" data-pcat="software">
 <div class="crt-proj-thumb"><img alt="" onerror="this.style.display='none'" src="assets/panda-app.jpg"/><div class="crt-proj-thumb-fallback">◈</div></div>
 <div class="crt-proj-info">
@@ -71,14 +74,12 @@
 <div class="crt-proj-title">BIM-Based Construction Site Layout Planning</div>
 <div class="crt-proj-sub">BIM · Construction Planning · Data Analysis  ·  2025</div>
 </div>
-
 <a aria-label="Read publication" class="crt-proj-arrow crt-proj-external" href="https://doi.org/10.1016/j.autcon.2025.106467" rel="noopener noreferrer" target="_blank" title="Read publication">↗</a></div><div aria-label="View details: Tape-Loop-Shadow" class="crt-proj-item" data-pcat="game" data-project-detail="tape" role="button" tabindex="0" title="Open project details">
 <div class="crt-proj-thumb"><img alt="" onerror="this.style.display='none'" src="assets/tape-loop-shadow.jpg"/><div class="crt-proj-thumb-fallback">◈</div></div>
 <div class="crt-proj-info">
 <div class="crt-proj-title">Tape-Loop-Shadow</div>
 <div class="crt-proj-sub">Game Jam · Interactive · Rapid Prototyping  ·  GMTK 2025</div>
 </div>
-
 <a aria-label="Play on itch.io" class="crt-proj-arrow crt-proj-external" href="https://watali.itch.io/tape-loop-shadow" rel="noopener noreferrer" target="_blank" title="Play on itch.io">↗</a></div><div aria-label="View details: LiDAR Virtual Simulation Tutorials" class="crt-proj-item" data-pcat="graphics" data-project-detail="lidar-simulation" role="button" tabindex="0" title="Open project details">
 <div class="crt-proj-thumb"><img alt="" onerror="this.style.display='none'" src="assets/lidar-tutorials.jpg"/><div class="crt-proj-thumb-fallback">⬡</div></div>
 <div class="crt-proj-info">
@@ -97,7 +98,6 @@
 <div class="crt-proj-title">Spatial Gesture Interpretation for Machinery</div>
 <div class="crt-proj-sub">3D Trajectories · HMI · Signal Processing  ·  2024</div>
 </div>
-
 <a aria-label="Read publication" class="crt-proj-arrow crt-proj-external" href="https://doi.org/10.6106/ICCEPM.2024.0629" rel="noopener noreferrer" target="_blank" title="Read publication">↗</a></div><div class="crt-proj-item" data-pcat="ai">
 <div class="crt-proj-thumb"><img alt="" onerror="this.style.display='none'" src="assets/face-tracking.jpg"/><div class="crt-proj-thumb-fallback">◉</div></div>
 <div class="crt-proj-info">

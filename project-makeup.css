@@ -1,0 +1,4 @@
+/* Facial Material Studio: preserve the demo GIF's intended 538:246 ratio. */
+.project-detail-gif-slot { width: min(100%, 538px); aspect-ratio: 538 / 246; margin-inline: auto; }
+.project-detail-gif-slot img { width: 100%; height: 100%; object-fit: contain; }
+.project-detail-gif-slot .project-detail-image-placeholder { font-size: 0.9em; }

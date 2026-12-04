@@ -4,6 +4,33 @@
 (() => {
   'use strict';
   const projects = {
+    'facial-material-studio': {
+      kicker: 'INTERACTIVE APPLICATION · COMPUTER VISION · 2026',
+      title: 'Facial Material Studio — Real-Time AR Makeup',
+      sub: 'Lightweight, lighting-aware facial material authoring in the browser.',
+      chips: ['MediaPipe', 'UV Mapping', 'Canvas 2D', 'JavaScript', 'Lighting-Aware'],
+      stats: [
+        ['Year', '2026'],
+        ['Web build', 'V0.9.2'],
+        ['Web benchmark', '19.1 FPS (local test)'],
+        ['Material layers', 'Up to 16']
+      ],
+      sections: [
+        { heading: 'Overview', text: 'Facial Material Studio is a camera-driven virtual makeup and creative face-painting application. A lightweight browser implementation tracks facial landmarks, deforms a canonical face mesh, and lets users paint cosmetic textures on either a UV canvas or directly on the live face. The browser version runs as a static site without a rendering server.' },
+        { heading: 'Bidirectional UV editing', text: 'MediaPipe facial landmarks drive a 468-vertex canonical mesh. A custom, depth-tested CPU rasterizer interpolates UV coordinates and normals; screen-space picking maps brush strokes back to a shared 512 × 512 UV texture. Editing supports semantic masks for facial regions, erasing, undo/redo, and up to 16 non-destructive material layers.' },
+        { heading: 'Lighting-aware makeup', text: 'Rather than applying flat color overlays, the renderer estimates relative facial luminance from the camera image, preserving broad shadows and local details. Interpolated surface normals and adjustable roughness, metallic and specular channels provide a simplified material response. The effect is designed for artistic control, not physically accurate cosmetic simulation.' },
+        { heading: 'Performance and deployment', text: 'The Python implementation reached a measured 30 FPS in a synchronous local test. The five-layer Web V0.9 test measured 19.1 FPS, with 14.60 ms for tracking and 11.57 ms for rendering plus Canvas work, under a different workload. These are developer-side measurements, not cross-device guarantees. All camera-frame processing occurs locally in the browser, although tracking models and SDK files may be fetched from external sources.' }
+      ],
+      images: [
+        { src: 'assets/project-details/makeup-demo.gif', name: 'Live makeup demonstration (538 × 246 GIF)', caption: 'Animated demonstration of live face painting and UV-to-face rendering.', kind: 'gif' },
+        { src: 'assets/project-details/makeup-web-preview.jpg', name: 'Web app interface preview', caption: 'Browser interface showing the UV editor, face preview and material controls.' },
+        { src: 'assets/project-details/makeup-architecture.jpg', name: 'Rendering and UV pipeline', caption: 'Tracking → dynamic face mesh → UV sampling, depth testing, lighting-aware material shading and live compositing.' }
+      ],
+      links: [
+        { href: 'https://lidusnorlax.github.io/Realtime-AR-makeup/', text: 'Launch Live Demo', icon: 'external' },
+        { href: 'https://github.com/LIDuSnorlax/Realtime-AR-makeup', text: 'View on GitHub', icon: 'github' }
+      ]
+    },
     rendering: {
       kicker: 'RESEARCH · NEURAL RENDERING · MOBILE GRAPHICS',
       title: 'Neural Rendering Framework for Mobile Games',
@@ -135,7 +162,7 @@
   function renderImage(im, index) {
     // A placeholder remains visible until the user supplies the image file.
     return `<figure class="project-detail-figure">
-      <div class="project-detail-image-slot"><div class="project-detail-image-placeholder">
+      <div class="project-detail-image-slot${im.kind === 'gif' ? ' project-detail-gif-slot' : ''}"><div class="project-detail-image-placeholder">
         <span>IMAGE SLOT ${String(index + 1).padStart(2, '0')}</span><strong>${encode(im.name)}</strong>
         <code>${encode(im.src)}</code></div>
         <img data-src="${encode(im.src)}" alt="${encode(im.name)}" loading="lazy" /></div>
@@ -158,7 +185,7 @@
           <section><h3>${encode(p.sections[0].heading)}</h3><p>${encode(p.sections[0].text)}</p></section>
           ${imageBlocks[0]}
           ${p.sections.slice(1, 3).map(s=>`<section><h3>${encode(s.heading)}</h3><p>${encode(s.text)}</p></section>`).join('')}
-          ${imageBlocks[1] || ''}
+          ${imageBlocks.slice(1).join('')}
           ${p.sections.slice(3).map(s=>`<section><h3>${encode(s.heading)}</h3><p>${encode(s.text)}</p></section>`).join('')}`}
       </div>
       ${p.links ? `<div class="project-detail-links">${p.links.map(l=>`<a href="${encode(l.href)}" target="_blank" rel="noopener noreferrer">${l.icon==='github' ? '<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.74 2.42 3.3 1.74.1-.73.4-1.23.72-1.51-2.5-.29-5.13-1.25-5.13-5.58 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.44.11-3 0 0 .95-.31 3.08 1.16a10.7 10.7 0 0 1 5.62 0c2.14-1.47 3.08-1.16 3.08-1.16.62 1.56.23 2.71.11 3 .73.79 1.17 1.8 1.17 3.04 0 4.34-2.64 5.28-5.15 5.57.41.35.77 1.03.77 2.08v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>' : '<span aria-hidden="true">↗</span>'}<span>${encode(l.text)}</span></a>`).join('')}</div>` : ''}
